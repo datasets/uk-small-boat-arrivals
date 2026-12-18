@@ -1,7 +1,15 @@
 {
   "name": "uk-small-boat-arrivals",
-  "title": "UK small boat arrivals across the Channel, daily since 2018 (Home Office)",
-  "description": "The boats crossing the English Channel to the UK are far more crowded: about 68 people per boat in 2026, against 13 in 2020. Arrivals in 2026 were 25,600 to 16 December, down from 40,200 by the same date in 2025. Daily counts of people and boats detected arriving in small boats since 1 January 2018, weekly totals with French preventions, and yearly sums, from the Home Office.",
+  "title": "UK small boat arrivals",
+  "description": "Daily counts of people and boats crossing the English Channel to the UK in small boats since 2018. Boats are far more crowded: about 68 people each on average in 2026, against 13 in 2020.",
+  "keywords": [
+    "uk small boat arrivals",
+    "channel crossings",
+    "small boats english channel",
+    "migrants crossing the channel",
+    "home office small boats data",
+    "uk asylum arrivals"
+  ],
   "licenses": [
     {
       "name": "OGL-UK-3.0",
