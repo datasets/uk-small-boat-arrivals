@@ -1,0 +1,299 @@
+{
+  "name": "uk-small-boat-arrivals",
+  "title": "UK small boat arrivals across the Channel, daily since 2018 (Home Office)",
+  "description": "The boats crossing the English Channel to the UK are far more crowded: about 68 people per boat in 2026, against 13 in 2020. Arrivals in 2026 were 25,600 to 16 December, down from 40,200 by the same date in 2025. Daily counts of people and boats detected arriving in small boats since 1 January 2018, weekly totals with French preventions, and yearly sums, from the Home Office.",
+  "licenses": [
+    {
+      "name": "OGL-UK-3.0",
+      "title": "Open Government Licence v3.0 (Crown copyright). Contains public sector information licensed under the Open Government Licence v3.0. Source: Home Office.",
+      "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Home Office, Migrants detected crossing the English Channel in small boats – time series (GOV.UK)",
+      "path": "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats"
+    },
+    {
+      "title": "GOV.UK Content API entry used to find the weekly spreadsheet",
+      "path": "https://www.gov.uk/api/content/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 21,
+    "gate": {
+      "resources": {
+        "small-boat-arrivals-daily": {
+          "key": "date",
+          "dateField": "date",
+          "minRows": 3200
+        },
+        "small-boat-arrivals-weekly": {
+          "key": "week_ending",
+          "dateField": "week_ending"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/small-boat-arrivals-daily.csv",
+      "name": "small-boat-arrivals-daily",
+      "title": "People and boats detected arriving in small boats, by day",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Day of arrival."
+          },
+          {
+            "name": "migrants_arrived",
+            "type": "integer",
+            "description": "People detected arriving in the UK in small boats that day, or detected in the Channel and brought to the UK.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "boats_arrived",
+            "type": "integer",
+            "description": "Small boats detected arriving that day.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "boats_uncontrolled_landings",
+            "type": "integer",
+            "description": "Of the boats arrived, those recorded as landing without interception. Very rare (3 boats since 2023). Empty before 2023 (not collected).",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "'revised' where the Home Office marks the figure as revised; otherwise empty."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/small-boat-arrivals-weekly.csv",
+      "name": "small-boat-arrivals-weekly",
+      "title": "Small boat arrivals and French preventions, by week",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "week_ending"
+        ],
+        "fields": [
+          {
+            "name": "week_ending",
+            "type": "date",
+            "description": "Last day (Sunday) of the week; activity may have happened on any day of the week."
+          },
+          {
+            "name": "migrants_arrived",
+            "type": "integer",
+            "description": "People detected arriving that week.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "boats_arrived",
+            "type": "integer",
+            "description": "Small boats detected arriving that week.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "boats_uncontrolled_landings",
+            "type": "integer",
+            "description": "Of the boats arrived, those landing without interception. Very rare (3 boats since 2023). Empty before 2023.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "migrants_prevented",
+            "type": "integer",
+            "description": "People prevented from leaving France or returned to France, as estimated by the French authorities. Empty before May 2024.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "events_prevented",
+            "type": "integer",
+            "description": "Prevention events reported by the French authorities (including finds of maritime equipment and arrests of facilitators). Empty before May 2024.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "'revised' where the Home Office marks the figure as revised; otherwise empty."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/small-boat-arrivals-annual.csv",
+      "name": "small-boat-arrivals-annual",
+      "title": "Small boat arrivals by calendar year, with people per boat",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "migrants_arrived",
+            "type": "integer",
+            "description": "People detected arriving in small boats in the year (sum of the daily figures).",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "boats_arrived",
+            "type": "integer",
+            "description": "Small boats detected arriving in the year.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "people_per_boat",
+            "type": "number",
+            "description": "People arrived divided by boats arrived, one decimal."
+          },
+          {
+            "name": "complete_year",
+            "type": "boolean",
+            "description": "false for the current year, which runs only to last_date."
+          },
+          {
+            "name": "last_date",
+            "type": "date",
+            "description": "Last day included in the year's sums."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "people-per-boat",
+      "title": "Small boats now carry about 68 people on average, five times as many as in 2020",
+      "description": "People detected arriving per small boat, by year. 2026 runs to 16 December.",
+      "resources": [
+        "small-boat-arrivals-annual"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.people_per_boat)",
+            "as": "ppb"
+          },
+          {
+            "calculate": "datum.complete_year === 'false' || datum.complete_year === false ? datum.year + ' (to date)' : '' + datum.year",
+            "as": "label"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "color": "#4c6a92"
+            },
+            "encoding": {
+              "x": {
+                "field": "label",
+                "type": "ordinal",
+                "title": null,
+                "sort": null,
+                "axis": {
+                  "labelAngle": 0
+                }
+              },
+              "y": {
+                "field": "ppb",
+                "type": "quantitative",
+                "title": "People per boat"
+              },
+              "tooltip": [
+                {
+                  "field": "label",
+                  "title": "Year"
+                },
+                {
+                  "field": "ppb",
+                  "title": "People per boat"
+                },
+                {
+                  "field": "migrants_arrived",
+                  "title": "People arrived"
+                },
+                {
+                  "field": "boats_arrived",
+                  "title": "Boats"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "dy": -7,
+              "fontSize": 11
+            },
+            "encoding": {
+              "x": {
+                "field": "label",
+                "type": "ordinal",
+                "sort": null
+              },
+              "y": {
+                "field": "ppb",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "ppb",
+                "type": "quantitative",
+                "format": ".0f"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "retrieved": "2026-12-18",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "publicUpdatedAt": "2026-12-18T13:51:23+00:00",
+  "attachmentTitle": "Migrants detected crossing the English Channel in small boats – time series",
+  "files": [
+    {
+      "name": "time-series.ods",
+      "url": "https://assets.publishing.service.gov.uk/media/6b252ba179d576f302ed2975/18_December_2026_Small_boats_-_time_series.ods",
+      "bytes": 77851,
+      "sha256": "5d16ede596a803b0a5a0418b84bd1306585514f76ad6e0f0f6cac78160edd8ce"
+    },
+    {
+      "name": "publication-page.html",
+      "url": "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats",
+      "bytes": 516071,
+      "sha256": "3b35e5c5d5f9044787b16c55f6e64b670ddaf132f6c5b983986159a2312c8404"
+    }
+  ]
+}
