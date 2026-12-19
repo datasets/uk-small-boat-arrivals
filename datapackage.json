@@ -232,7 +232,7 @@
             "as": "ppb"
           },
           {
-            "calculate": "datum.complete_year === 'false' || datum.complete_year === false ? datum.year + ' (to date)' : '' + datum.year",
+            "calculate": "'' + datum.year",
             "as": "label"
           }
         ],
