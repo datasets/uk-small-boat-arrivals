@@ -8,6 +8,10 @@ Updated weekly from the Home Office's Friday release (see Upkeep).
 - **2026 is well down on 2025.** By 16 December, 25,600 people had arrived, more than a third fewer than the 40,200 by the same date in 2025. No arrivals were recorded on 239 of the 350 days.
 - **The busiest day** was 3 September 2022, when 1,305 people arrived in 27 boats. Since 2018, 218,000 people have arrived this way.
 
+## Stories from this data
+
+- [What stops the small boats?](https://datahub.io/blog/what-stops-small-boats): On most days of the year, nobody reaches Britain across the Channel in a small boat. The weather decides which days they come. It has much less say over how many come in a year.
+
 ## Data
 
 ### data/small-boat-arrivals-daily.csv
